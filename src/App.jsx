@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { BrowserRouter } from 'react-router-dom'
-import { Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
-import Product from "./products/Product"
-import SearchBar from "./SearchBar"
-import Home from './Page/Home';
 import Cart from './Page/Cart';
+import CustomerPage from './Page/Customer';
+import AdminPage from './Page/Admin';
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -47,6 +45,10 @@ function App() {
     );
   };
 
+  const handleClearCart = () => {
+    setCart([]);
+  };
+
   return (
     <>
       <BrowserRouter>
@@ -54,10 +56,30 @@ function App() {
           <Route
             path='/'
             element={
-              <Home
+              <CustomerPage
                 searchQuery={searchQuery}
                 setSearchQuery={setSearchQuery}
+                cart={cart}
                 onAddToCart={handleAddToCart}
+                onRemove={handleRemoveFromCart}
+                onIncrease={handleIncreaseQuantity}
+                onDecrease={handleDecreaseQuantity}
+                onClearCart={handleClearCart}
+              />
+            }
+          />
+          <Route
+            path='/customer'
+            element={
+              <CustomerPage
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                cart={cart}
+                onAddToCart={handleAddToCart}
+                onRemove={handleRemoveFromCart}
+                onIncrease={handleIncreaseQuantity}
+                onDecrease={handleDecreaseQuantity}
+                onClearCart={handleClearCart}
               />
             }
           />
@@ -72,6 +94,7 @@ function App() {
               />
             }
           />
+          <Route path='/admin' element={<AdminPage />} />
         </Routes>
       </BrowserRouter>
     </>
